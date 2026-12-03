@@ -12,7 +12,7 @@ Fill in the following information.
 - **Nom du groupe:** [Insert group name]
 - **Membres du groupe:**  
   - Camille Arnaune
-  - Rose Cauqil
+  - Rose Cauquil
   - Shayna Delgado
   - Penelope Ledunois
   - Amaury Mulocher
