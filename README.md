@@ -4,7 +4,7 @@
 
 ---
 
-# 1. Project Information
+# 1. Information
 
 Fill in the following information.
 
