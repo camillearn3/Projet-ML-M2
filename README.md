@@ -18,7 +18,7 @@ Fill in the following information.
   - Amaury Mulocher
   - Louisa Panella 
 
-- **Nom du cours:** AI In Finance
+- **Nom du cours:** Machine Learning
 - **Professeurs:** Nicolas De Roux & Mohamed EL FAKIR
 - **Date:** 06/12/2026
 
