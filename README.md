@@ -1,6 +1,6 @@
-# Project Title
 
-⚠️ Replace this title with the **name of your project**
+
+#Brankruptcy Project
 
 ---
 
@@ -9,7 +9,7 @@
 Fill in the following information.
 
 - **Titre du projet:** [Brankruptcy Project]
-- **Nom du groupe:** [Insert group name]
+- **Nom du groupe:** [MFS3 x ESCP]
 - **Membres du groupe:**  
   - Camille Arnaune
   - Rose Cauquil
