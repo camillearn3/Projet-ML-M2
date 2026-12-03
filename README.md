@@ -18,13 +18,13 @@ Fill in the following information.
   - Amaury Mulocher
   - Louisa Panella 
 
-- **Course Name:** AI In Finance
-- **Instructor:** Nicolas De Roux & Mohamed EL FAKIR
-- **Submission Date:** 06/12/2026
+- **Nom du cours:** AI In Finance
+- **Professeurs:** Nicolas De Roux & Mohamed EL FAKIR
+- **Date:** 06/12/2026
 
 ---
 
-# 2. Project Description
+# 2. Description du projet
 
 La prédiction de la faillite des entreprises est un enjeu important en finance. Une faillite peut avoir des conséquences significatives pour les investisseurs, les banques, les salariés et les autres parties prenantes. Cependant, il n'est pas toujours évident d'anticiper les difficultés financières d'une entreprise, car celles-ci peuvent résulter de plusieurs facteurs : un endettement trop élevé, une faible rentabilité ou encore des problèmes de liquidité.
 
@@ -32,7 +32,7 @@ Dans ce projet, nous utilisons des techniques de Machine Learning appliquées au
 
 ---
 
-# 3. Project Goal
+# 3. Objectif du projet
 
 L'objectif de ce projet est de développer un modèle de Machine Learning capable de prédire si une entreprise risque de faire faillite au cours de l'année suivante à partir de ses données financières.
 
@@ -42,7 +42,7 @@ Un modèle performant doit être capable d'identifier un maximum d'entreprises �
 
 ---
 
-# 4. Task Definition
+# 4. Taches
 
 - **Task Type :** Apprentissage supervisé - classification binaire.
 - **Input Variables :** Données comptables et financières des entreprises ainsi que des ratios financiers de rentabilité, de liquidité et d'endettement.
@@ -50,7 +50,7 @@ Un modèle performant doit être capable d'identifier un maximum d'entreprises �
 - **Evaluation Metrics :** Accuracy, Precision, Recall, F1-score, ROC-AUC et Average Precision.
 
 ---
-# 5. Dataset Description
+# 5. Description du Dataset 
 ## Feature Description
 
 La base de données contient 18 variables financières numériques (X1 à X18), que nous pouvons regrouper en plusieurs catégories :
