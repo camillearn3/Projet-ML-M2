@@ -63,12 +63,14 @@ La base contient également deux variables catégorielles : `company_name`, qui 
 
 Enfin, la variable temporelle `year` correspond à l'année de l'observation.
 
-| Feature | Calcul | Objectif |
-|---|---|---|
-| Debt Ratio | Total Liabilities / Total Assets | Mesurer l'endettement |
-| ROA | Net Income / Total Assets | Mesurer la rentabilité des actifs |
-| Current Ratio | Current Assets / Current Liabilities | Mesurer la liquidité à court terme |
-| EBITDA Margin | EBITDA / Total Revenue | Mesurer la rentabilité opérationnelle |
+Nous avons également construit quatre ratios financiers afin de mieux évaluer la santé financière des entreprises :
+
+- **Debt Ratio (Total Liabilities / Total Assets) :** mesure le niveau d'endettement de l'entreprise.
+- **ROA (Net Income / Total Assets) :** mesure la rentabilité des actifs de l'entreprise.
+- **Current Ratio (Current Assets / Current Liabilities) :** mesure la capacité de l'entreprise à faire face à ses obligations financières à court terme.
+- **EBITDA Margin (EBITDA / Total Revenue) :** mesure la rentabilité opérationnelle de l'entreprise.
+
+Ces ratios permettent de comparer des entreprises de tailles différentes et d'identifier plus facilement les signes de difficultés financières.
 
 ## Target Variable
 
