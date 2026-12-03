@@ -50,47 +50,18 @@ Un modèle performant doit être capable d'identifier un maximum d'entreprises �
 - **Evaluation Metrics :** Accuracy, Precision, Recall, F1-score, ROC-AUC et Average Precision.
 
 ---
-
 # 5. Dataset Description
-
-## Dataset Overview
-
-Notre base de données contient des informations financières annuelles sur 8 971 entreprises américaines entre 1999 et 2018. Chaque ligne correspond à une entreprise pour une année donnée. Les données proviennent principalement du bilan et du compte de résultat des entreprises.
-
-- **Number of samples :** 78 682 observations initiales.
-- **Number of features :** 18 variables financières initiales et 21 variables explicatives après preprocessing.
-- **Number of companies :** 8 971 entreprises.
-- **Target variable :** `bankruptcy_next_year`, construite lors du preprocessing.
-- **Data source :** American Bankruptcy Dataset (`american_bankruptcy.csv`).
-- **Time period :** 1999-2018.
-
 ## Feature Description
 
-| Feature | Description | Type |
-|---|---|---|
-| company_name | Identifiant de l'entreprise | Catégorielle |
-| year | Année de l'observation | Temporelle |
-| X1 | Actifs courants (Current Assets) | Numérique |
-| X2 | Coût des ventes (COGS) | Numérique |
-| X3 | Dotations aux amortissements | Numérique |
-| X4 | EBITDA | Numérique |
-| X5 | Stocks | Numérique |
-| X6 | Résultat net | Numérique |
-| X7 | Créances totales | Numérique |
-| X8 | Valeur de marché | Numérique |
-| X9 | Ventes nettes | Numérique |
-| X10 | Total des actifs | Numérique |
-| X11 | Dette à long terme | Numérique |
-| X12 | EBIT | Numérique |
-| X13 | Marge brute en valeur | Numérique |
-| X14 | Passifs courants | Numérique |
-| X15 | Résultats mis en réserve | Numérique |
-| X16 | Chiffre d'affaires total | Numérique |
-| X17 | Total des passifs | Numérique |
-| X18 | Charges opérationnelles | Numérique |
-| status_label | Statut de l'entreprise | Catégorielle |
+La base de données contient 18 variables financières numériques (X1 à X18), que nous pouvons regrouper en plusieurs catégories :
 
-Nous avons également construit quatre ratios financiers afin de mieux mesurer la santé financière des entreprises et de faciliter la comparaison entre des entreprises de tailles différentes.
+- **Données du bilan :** actifs courants, stocks, créances, total des actifs, dette à long terme, passifs courants, résultats mis en réserve et total des passifs.
+- **Données du compte de résultat :** coût des ventes (COGS), dotations aux amortissements, EBITDA, résultat net, ventes nettes, EBIT, marge brute, chiffre d'affaires et charges opérationnelles.
+- **Données de marché :** valeur de marché de l'entreprise.
+
+La base contient également deux variables catégorielles : `company_name`, qui correspond à l'identifiant de l'entreprise, et `status_label`, qui indique son statut (`alive` ou `failed`).
+
+Enfin, la variable temporelle `year` correspond à l'année de l'observation.
 
 | Feature | Calcul | Objectif |
 |---|---|---|
