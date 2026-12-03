@@ -8,8 +8,8 @@
 
 Fill in the following information.
 
-- **Titre du projet:** [Brankruptcy Project]
-- **Nom du groupe:** [MFS3 x ESCP]
+- **Titre du projet:** Brankruptcy Project
+- **Nom du groupe:** Magistère de finance
 - **Membres du groupe:**  
   - Camille Arnaune
   - Rose Cauquil
@@ -20,7 +20,7 @@ Fill in the following information.
 
 - **Course Name:** AI In Finance
 - **Instructor:** Nicolas De Roux & Mohamed EL FAKIR
-- **Submission Date:** [06/12/2026]
+- **Submission Date:** 06/12/2026
 
 ---
 
