@@ -6,7 +6,6 @@
 
 # 1. Information
 
-Fill in the following information.
 
 - **Titre du projet:** Brankruptcy Project
 - **Nom du groupe:** Magistère de finance
