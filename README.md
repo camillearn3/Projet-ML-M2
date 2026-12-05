@@ -201,21 +201,24 @@ Nous avons également utilisé une stratification selon le statut initial des en
 
 ### 8. Standardisation des variables
 
-Nous avons utilisé `StandardScaler` pour standardiser les variables explicatives utilisées dans la régression logistique.
+Nous avons utilisé `StandardScaler` pour standardiser les variables explicatives utilisées dans la régression logistique. En effet, les données financières présentent des ordres de grandeur très différents.
 
-En effet, les variables financières présentent des ordres de grandeur très différents. La standardisation permet de les ramener à une échelle comparable.
+Le scaler est ajusté sur le training set, puis appliqué au test set afin d'éviter le data leakage.
 
-Le scaler a été ajusté uniquement sur le training set, puis appliqué au test set afin d'éviter le data leakage.
-
-Cette étape n'est pas nécessaire pour le Decision Tree et le Random Forest, car ces modèles ne sont pas sensibles à l'échelle des variables.
+Dans notre analyse avec SMOTE, nous avons également standardisé les variables avant le suréchantillonnage, y compris pour le Decision Tree et le Random Forest. Cette étape permet d'éviter que les variables financières ayant les valeurs les plus élevées dominent le calcul des distances entre les observations.
 
 ### 9. Gestion du déséquilibre des classes
 
-Compte tenu de la faible proportion de faillites dans notre base de données, nous avons utilisé le paramètre `class_weight="balanced"` lors de l'entraînement de nos trois modèles.
+Compte tenu de la faible proportion de faillites dans notre base de données (0,86 %), nous avons comparé deux méthodes permettant de traiter le déséquilibre des classes :
 
-Ce paramètre permet d'accorder davantage de poids à la classe minoritaire afin que les modèles ne privilégient pas systématiquement la classe majoritaire.
+- **Class Weight :** cette méthode consiste à accorder davantage de poids aux observations de la classe minoritaire lors de l'entraînement des modèles.
+- **SMOTE (Synthetic Minority Over-sampling Technique) :** cette méthode consiste à générer de nouvelles observations synthétiques de la classe minoritaire à partir des observations existantes et de leurs plus proches voisins.
 
----
+Pour le SMOTE, nous avons retenu un `sampling_strategy=0.3` et un nombre de voisins `k_neighbors=5`. Cela signifie que le nombre d'observations de la classe minoritaire après suréchantillonnage représente 30 % du nombre d'observations de la classe majoritaire.
+
+Le SMOTE est appliqué uniquement aux données d'entraînement afin d'éviter le data leakage et de conserver la distribution réelle des faillites dans le test set.
+
+Nous avons utilisé des pipelines intégrant une imputation par la médiane, une standardisation lorsque nécessaire, le SMOTE et l'entraînement du modèle. Cette approche permet notamment de réappliquer le preprocessing et le suréchantillonnage à chaque fold de la cross-validation.---
 
 # 7. Modeling Approach
 
