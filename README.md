@@ -232,6 +232,8 @@ La régression logistique permet d'estimer la probabilité qu'une entreprise fas
 
 Nous avons choisi ce modèle pour sa simplicité, son interprétabilité et son utilisation fréquente dans l'analyse du risque de crédit.
 
+Nous avons également étudié l'évolution de sa fonction de perte (Log-loss pondérée) au cours de 100 itérations afin d'analyser son comportement pendant l'entraînement.
+
 ### Decision Tree
 
 Le Decision Tree repose sur une succession de règles de décision permettant de classer les observations.
@@ -246,11 +248,11 @@ L'intérêt de ce modèle est notamment de réduire le risque de surapprentissag
 
 ## Modeling Strategy
 
-Nous avons commencé par entraîner une régression logistique, qui constitue une approche relativement simple et facilement interprétable.
+Dans un premier temps, nous avons entraîné nos trois modèles en utilisant le paramètre `class_weight="balanced"` afin de tenir compte du déséquilibre des classes.
 
-Nous avons ensuite utilisé un Decision Tree, puis un Random Forest, afin d'évaluer si des modèles plus complexes permettaient d'améliorer la prédiction des faillites.
+Nous avons ensuite étudié l'impact du SMOTE sur les performances des modèles et comparé différentes stratégies de gestion du déséquilibre.
 
-Les trois modèles ont été entraînés sur le même training set et évalués sur le même test set afin de pouvoir comparer leurs performances.
+Enfin, nous avons réalisé une analyse des seuils de décision afin de déterminer si un seuil différent de 0,5 permettait d'améliorer la détection des faillites.
 
 ### Baseline Model
 
@@ -258,44 +260,86 @@ Nous avons utilisé un Dummy Classifier avec la stratégie `most_frequent` comme
 
 Ce modèle prédit systématiquement la classe majoritaire, c'est-à-dire l'absence de faillite.
 
-Malgré une accuracy proche de 99 %, ce modèle ne détecte aucune faillite. Il permet donc de mettre en évidence les limites de l'accuracy dans le cadre de notre problématique.
+Malgré une accuracy supérieure à 99 %, ce modèle ne détecte aucune faillite. Il permet donc de mettre en évidence les limites de l'accuracy dans le cadre de notre problématique.
+
+Dans notre analyse avec SMOTE, nous avons également utilisé une régression logistique sans traitement du déséquilibre comme modèle de référence supplémentaire.
 
 ### Hyperparameters
 
 Nous avons défini manuellement certains hyperparamètres afin de contrôler la complexité des modèles et de limiter le risque d'overfitting.
 
-| Modèle | Principaux paramètres |
-|---|---|
-| Logistic Regression | `max_iter=1000`, `class_weight="balanced"` |
-| Decision Tree | `max_depth=5`, `class_weight="balanced"` |
-| Random Forest | `n_estimators=100`, `max_depth=10`, `class_weight="balanced"` |
+Pour notre première analyse, nous avons retenu les paramètres suivants :
+
+- **Logistic Regression :** `max_iter=1000`, `class_weight="balanced"`.
+- **Decision Tree :** `max_depth=5`, `class_weight="balanced"`.
+- **Random Forest :** `n_estimators=100`, `max_depth=10`, `class_weight="balanced"`.
 
 Nous avons également fixé le `random_state` à 42 afin de garantir la reproductibilité de nos résultats.
 
-Nous n'avons pas réalisé de recherche systématique des hyperparamètres ni de cross-validation. Notre approche repose sur une comparaison des trois modèles à partir d'une même séparation des données au niveau des entreprises.
+Nous n'avons pas réalisé de recherche systématique des hyperparamètres. En revanche, nous avons utilisé la cross-validation pour sélectionner les seuils de décision.
 
-Enfin, nous avons étudié l'importance des variables à partir du Random Forest afin d'identifier les indicateurs financiers qui contribuent le plus aux prédictions du modèle.
+### Comparaison des modèles avec et sans SMOTE
+
+Afin d'évaluer l'intérêt du SMOTE dans notre problématique, nous avons entraîné et comparé six configurations supplémentaires :
+
+- **LogReg_Baseline :** régression logistique sans traitement du déséquilibre des classes.
+- **LogReg_Balanced :** régression logistique avec pondération des classes (`class_weight="balanced"`).
+- **LogReg_SMOTE :** régression logistique entraînée sur des données rééquilibrées par SMOTE.
+- **RF_Balanced :** Random Forest composé de 200 arbres avec une pondération des classes (`class_weight="balanced_subsample"`).
+- **RF_SMOTE :** Random Forest composé de 200 arbres et entraîné sur des données rééquilibrées par SMOTE.
+- **Tree_SMOTE :** Decision Tree avec une profondeur maximale de 8, entraîné sur des données rééquilibrées par SMOTE.
+
+L'objectif est de déterminer si le suréchantillonnage de la classe minoritaire permet d'améliorer la détection des faillites par rapport à une simple pondération des classes.
+
+Toutes les configurations sont évaluées sur le même test set, qui conserve la distribution initiale des classes.
+
+Les différences de performances peuvent également être liées aux hyperparamètres des modèles, notamment à la profondeur des arbres.
+
+### Optimisation des seuils de décision
+
+Par défaut, les modèles de classification utilisent généralement un seuil de décision de 0,5. Cependant, ce seuil n'est pas nécessairement adapté à notre problématique, compte tenu de la très faible proportion de faillites.
+
+Nous avons donc testé différents seuils compris entre 0,01 et 0,99, avec un pas de 0,01, afin de sélectionner pour chaque modèle celui qui maximise le F1-score.
+
+Pour déterminer ces seuils, nous avons utilisé une cross-validation à 5 folds avec la méthode `GroupKFold`. Les observations sont regroupées par entreprise afin qu'une même entreprise ne soit pas présente simultanément dans les ensembles d'entraînement et de validation.
+
+Les probabilités out-of-fold obtenues sur le training set nous permettent de sélectionner le seuil de décision sans utiliser le test set pour cette sélection.
+
+Dans les pipelines utilisant le SMOTE, le suréchantillonnage est effectué uniquement sur les données d'entraînement de chaque fold.
+
+Une fois les seuils sélectionnés, nous avons évalué les modèles sur le test set et comparé leurs performances avec celles obtenues au seuil initial de 0,5.
+
+Cette analyse permet de mieux comprendre le compromis entre la détection des faillites et le nombre de fausses alertes.
+
+### Feature Importance
+
+Nous avons également étudié l'importance des variables à partir du Random Forest initial afin d'identifier les indicateurs financiers qui contribuent le plus aux prédictions du modèle.
+
+Nous avons représenté graphiquement les dix variables les plus importantes afin de faciliter l'interprétation financière des résultats.
 
 ## Evaluation Metrics
 
 Compte tenu du fort déséquilibre entre les deux classes, nous avons choisi plusieurs métriques complémentaires pour évaluer les performances de nos modèles.
 
-| Métrique | Description | Intérêt pour notre projet |
-|---|---|---|
-| Accuracy | Proportion de prédictions correctes | Donne une vision globale des performances, mais reste peu pertinente seule en raison du déséquilibre des classes. |
-| Precision | Proportion de faillites correctement identifiées parmi les faillites prédites | Permet de mesurer la fiabilité des alertes et de limiter les faux positifs. |
-| Recall | Proportion de faillites réelles correctement identifiées | Permet de mesurer la capacité du modèle à détecter les entreprises en difficulté. |
-| F1-score | Moyenne harmonique de la Precision et du Recall | Permet d'évaluer le compromis entre la détection des faillites et la limitation des fausses alertes. |
-| ROC-AUC | Capacité du modèle à distinguer les deux classes pour différents seuils de classification | Permet de comparer le pouvoir discriminant des modèles. |
-| Average Precision | Mesure synthétique des performances de la courbe Precision-Recall | Particulièrement adaptée aux problèmes de classification avec une classe positive minoritaire. |
+- **Accuracy :** proportion de prédictions correctes. Cette métrique donne une vision globale des performances, mais reste peu pertinente seule en raison du déséquilibre des classes.
+- **Precision :** proportion de faillites correctement identifiées parmi les faillites prédites. Elle permet de mesurer la fiabilité des alertes et de limiter les faux positifs.
+- **Recall :** proportion de faillites réelles correctement identifiées. Cette métrique est particulièrement importante dans notre projet, car elle mesure la capacité du modèle à détecter les entreprises en difficulté.
+- **F1-score :** moyenne harmonique de la Precision et du Recall. Elle permet d'évaluer le compromis entre la détection des faillites et la limitation des fausses alertes.
+- **ROC-AUC :** mesure la capacité du modèle à distinguer les deux classes indépendamment du seuil de décision.
+- **Average Precision (PR-AUC dans notre notebook) :** mesure synthétique des performances de la courbe Precision-Recall, particulièrement adaptée aux problèmes de classification déséquilibrée.
 
-Nous avons également utilisé des matrices de confusion afin d'analyser les vrais positifs, les vrais négatifs, les faux positifs et les faux négatifs de chaque modèle.
+Nous avons également utilisé plusieurs représentations graphiques pour comparer les performances des modèles :
 
-Dans notre projet, nous accordons une importance particulière au Recall, car ne pas détecter une entreprise qui risque de faire faillite peut avoir des conséquences financières importantes pour un investisseur ou un créancier.
+- Les matrices de confusion.
+- Les courbes Precision-Recall.
+- Les graphiques comparatifs des différentes métriques.
+- Les graphiques représentant l'évolution de la Precision, du Recall et du F1-score en fonction du seuil de décision.
 
-Cependant, un Recall élevé ne suffit pas si le modèle génère trop de fausses alertes. Nous analysons donc également le F1-score et l'Average Precision afin d'évaluer le compromis entre la Precision et le Recall.
+Dans notre projet, nous accordons une importance particulière au Recall, au F1-score et à l'Average Precision.
 
-Enfin, nous comparons les courbes Precision-Recall des différents modèles afin d'évaluer leurs performances pour différents seuils de classification.
+L'objectif est de détecter un maximum de faillites tout en limitant le nombre de fausses alertes. Le F1-score est notamment utilisé pour sélectionner les seuils de décision, tandis que l'Average Precision permet de comparer la capacité des modèles à identifier la classe minoritaire indépendamment d'un seuil de classification fixé.
+
+---
 
 ---
 
@@ -312,10 +356,13 @@ Notre projet est organisé autour de trois fichiers principaux :
 
 # 9. Installation
 
-📌 **Instructions:**  
-Explain how to install project dependencies.
+Notre projet a été réalisé en Python à l'aide d'un notebook Jupyter.
 
-Example:
+Les principales bibliothèques que nous avons utilisées :
 
-```bash
-pip install -r requirements.txt
+- `pandas` : manipulation et analyse des données.
+- `numpy` : calculs numériques.
+- `matplotlib` et `seaborn` : visualisation des données et des résultats.
+- `scikit-learn` : preprocessing, entraînement et évaluation des modèles.
+- `imbalanced-learn` : traitement du déséquilibre des classes avec SMOTE.
+- `jinja2` : mise en forme des tableaux de résultats.
