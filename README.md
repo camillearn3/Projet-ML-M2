@@ -358,12 +358,15 @@ L'objectif est de détecter un maximum de faillites tout en limitant le nombre d
 
 # 8. Project Structure
 
-Notre projet est organisé autour de trois fichiers principaux :
+Notre projet est organisé de la manière suivante :
 
-- `bankruptcy_project (1).ipynb` : notebook Python contenant l'ensemble de notre démarche, du chargement des données à l'évaluation des modèles, en passant par l'analyse exploratoire, le preprocessing et l'entraînement des modèles de Machine Learning.
-- `american_bankruptcy.csv` : base de données initiale contenant les informations financières historiques des entreprises américaines.
-- `README.md` : fichier de documentation présentant le contexte, les objectifs, la méthodologie et l'organisation du projet.
+- `data/` : dossier contenant la base de données `american_bankruptcy.csv`.
+- `notebooks/` : dossier contenant le notebook `final_bankruptcy_project.ipynb`, qui présente l'ensemble de notre analyse, du preprocessing à l'évaluation des modèles.
+- `Diaporama/` : dossier contenant la présentation de notre projet et la synthèse de nos résultats.
+- `README.md` : fichier présentant le contexte, les objectifs et la méthodologie du projet.
+- `requirements.txt` : fichier recensant les bibliothèques nécessaires à l'exécution du code.
 
+---
 
 ---
 
