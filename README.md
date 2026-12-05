@@ -49,7 +49,20 @@ Un modèle performant doit être capable d'identifier un maximum d'entreprises �
 - **Evaluation Metrics :** Accuracy, Precision, Recall, F1-score, ROC-AUC et Average Precision.
 
 ---
-# 5. Description du Dataset 
+# 5. Description du Dataset *
+
+## Dataset Overview
+
+Notre base de données contient des informations financières annuelles sur 8 971 entreprises américaines entre 1999 et 2018. Chaque observation correspond à une entreprise pour une année donnée.
+
+- **Nombre d'observations initiales :** 78 682.
+- **Nombre de variables financières initiales :** 18.
+- **Nombre de variables explicatives après preprocessing :** 21.
+- **Nombre d'entreprises :** 8 971.
+- **Variable cible :** `bankruptcy_next_year`.
+- **Source :** American Bankruptcy Dataset (`american_bankruptcy.csv`).
+- **Période étudiée :** 1999-2018.
+  
 ## Feature Description
 
 La base de données contient 18 variables financières numériques (X1 à X18), que nous pouvons regrouper en plusieurs catégories :
